@@ -23,6 +23,7 @@ interface Props {
 
 export default function MoreInfo({ mtaAlerts, complaints, zip, updatedAt }: Props) {
   const [open, setOpen] = useState(false);
+  const paymentLink = process.env.NEXT_PUBLIC_STRIPE_PAYMENT_LINK;
 
   useEffect(() => {
     if (!open) return;
@@ -136,6 +137,32 @@ export default function MoreInfo({ mtaAlerts, complaints, zip, updatedAt }: Prop
                 </div>
               ))
             )}
+            <div style={{ marginTop: "28px", paddingTop: "16px", borderTop: "1px solid rgba(255,255,255,0.1)" }}>
+              <div style={sectionLabel}>Work with us</div>
+              <div style={{ fontSize: "12px", color: "#bbb", lineHeight: 1.5, margin: "6px 0 12px" }}>
+                Want this for your building, fleet, or city? We build custom and white-label versions.
+              </div>
+              {paymentLink && (
+                <a
+                  href={paymentLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ display: "inline-block", background: "#F7C600", color: "#1A1C1E", fontWeight: 800, fontSize: "11px", letterSpacing: "0.08em", textTransform: "uppercase", padding: "10px 14px", borderRadius: "2px", textDecoration: "none" }}
+                >
+                  Start a custom build
+                </a>
+              )}
+              <a href="mailto:propertiesonlinellc@outlook.com?subject=NYC%20Park%20Smart%20inquiry" style={{ display: "block", marginTop: "12px", fontSize: "12px", color: "#F7C600" }}>
+                propertiesonlinellc@outlook.com
+              </a>
+              <a href="https://www.crestivomarketing.com" target="_blank" rel="noopener noreferrer" style={{ display: "block", marginTop: "6px", fontSize: "12px", color: "#F7C600" }}>
+                crestivomarketing.com
+              </a>
+              <div style={{ fontSize: "10px", color: "#777", marginTop: "14px", lineHeight: 1.5 }}>
+                Informational only. Always follow posted street signs. Not affiliated with the City of New York.
+              </div>
+            </div>
+
           </div>
         </>
       )}
