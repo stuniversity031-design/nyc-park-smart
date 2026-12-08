@@ -4,7 +4,7 @@ import axios from "axios";
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const zip = searchParams.get("zip");
-  const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
+  const token = (process.env.MAPBOX_TOKEN || process.env.NEXT_PUBLIC_MAPBOX_TOKEN);
 
   if (!zip) {
     return NextResponse.json({ error: "Missing zip code" }, { status: 400 });

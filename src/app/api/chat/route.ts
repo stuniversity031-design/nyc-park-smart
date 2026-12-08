@@ -79,7 +79,7 @@ async function lookupSigns(args: any) {
 
 async function findPlace(args: any) {
   const q = clean(args.query).slice(0, 200);
-  const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
+  const token = (process.env.MAPBOX_TOKEN || process.env.NEXT_PUBLIC_MAPBOX_TOKEN);
   if (!q || !token) return { error: "query or token missing" };
   const res = await axios.get(
     `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(q)}.json`,
